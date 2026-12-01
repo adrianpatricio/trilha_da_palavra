@@ -367,17 +367,13 @@ main > section {
     border-radius: 20px;
 }
 
-.letra_criador {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.imagem_criador {
     width: 96px;
     height: 96px;
     border-radius: 28px;
     background-color: var(--verde_suave);
-    color: var(--verde);
-    font-family: var(--fonte_destaque);
-    font-size: 56px;
+    object-fit: cover;
+    object-position: center top;
 }
 
 .info_criador {
