@@ -41,8 +41,6 @@
 
                 <p id="nome_perfil" class="nome_perfil">Carregando...</p>
 
-                <p id="email_perfil" class="email_perfil"></p>
-
                 <section class="resumo_perfil">
                     <div class="linha_resumo">
                         <span>Membro desde</span>
@@ -95,21 +93,6 @@
                             </select>
                         </div>
                     </section>
-
-                    <div class="campo">
-                        <label for="ipt_email">E-mail</label>
-
-                        <div class="campo_bloqueado">
-                            <input type="email" id="ipt_email" disabled>
-
-                            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="3.75" y="8.25" width="10.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-                                <path d="M6 8.25V6a3 3 0 0 1 6 0v2.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-
-                        <span class="dica_campo">O e-mail identifica a sua conta e não pode ser alterado por aqui.</span>
-                    </div>
 
                     <!-- AVATAR -->
                     <section class="cabecalho_formulario cabecalho_avatar">
@@ -214,39 +197,6 @@
                         </div>
                     </section>
                 </section>
-
-                <!-- SENHA -->
-                <section class="card_formulario">
-                    <section class="cabecalho_formulario">
-                        <h2>Senha</h2>
-
-                        <p>Para trocar a senha, confirme a senha atual. A nova senha precisa ter no mínimo 6 caracteres.</p>
-                    </section>
-
-                    <span id="mensagem_senha" class="mensagem_erro"></span>
-
-                    <section class="campos_senha">
-                        <div class="campo">
-                            <label for="ipt_senha_atual">Senha atual</label>
-                            <input type="password" id="ipt_senha_atual">
-                            <span id="erro_senha_atual" class="mensagem_erro_campo"></span>
-                        </div>
-
-                        <div class="campo">
-                            <label for="ipt_nova_senha">Nova senha</label>
-                            <input type="password" id="ipt_nova_senha">
-                            <span id="erro_nova_senha" class="mensagem_erro_campo"></span>
-                        </div>
-
-                        <div class="campo">
-                            <label for="ipt_confirmar_senha">Confirmar nova senha</label>
-                            <input type="password" id="ipt_confirmar_senha">
-                            <span id="erro_confirmar_senha" class="mensagem_erro_campo"></span>
-                        </div>
-                    </section>
-
-                    <button id="btn_alterar_senha" class="botao" onclick="alterarSenha()">Alterar senha</button>
-                </section>
             </section>
         </section>
     </main>
@@ -333,7 +283,6 @@
 
             // cartão do perfil
             document.getElementById("nome_perfil").textContent = perfil.nome_usuario;
-            document.getElementById("email_perfil").textContent = perfil.email_usuario;
             document.getElementById("kpi_membro_desde").textContent = perfil.data_cadastro;
 
             // botão "Iniciais" da grade mostra as iniciais da pessoa
@@ -341,7 +290,6 @@
 
             // campos do formulário
             document.getElementById("ipt_nome").value = perfilSalvo.nome;
-            document.getElementById("ipt_email").value = perfil.email_usuario;
             document.getElementById("slc_livros").value = perfilSalvo.livro;
 
             mostrarAvatarNoCartao(perfilSalvo.avatar, perfilSalvo.nome, perfilSalvo.foto);
@@ -566,69 +514,7 @@
             });
         }
 
-        // 5. ALTERAR A SENHA
-
-        // Confere os campos no navegador e envia a troca (PUT /usuarios/senha)
-        function alterarSenha() {
-            var senhaAtualVar = document.getElementById("ipt_senha_atual").value;
-            var novaSenhaVar = document.getElementById("ipt_nova_senha").value;
-            var confirmarSenhaVar = document.getElementById("ipt_confirmar_senha").value;
-            var mensagemSenha = document.getElementById("mensagem_senha");
-
-            limparMensagens();
-            mensagemSenha.classList.remove("mensagem_sucesso");
-
-            var temErro = false;
-
-            if (senhaAtualVar == "") {
-                mostrarMensagem("erro_senha_atual", "Informe sua senha atual.");
-                temErro = true;
-            }
-
-            if (novaSenhaVar.length < 6) {
-                mostrarMensagem("erro_nova_senha", "A nova senha deve ter no mínimo 6 caracteres.");
-                temErro = true;
-            }
-
-            // a confirmação só é conferida aqui no navegador; o servidor não precisa recebê-la
-            if (confirmarSenhaVar != novaSenhaVar) {
-                mostrarMensagem("erro_confirmar_senha", "As senhas não conferem.");
-                temErro = true;
-            }
-
-            if (temErro) {
-                return;
-            }
-
-            fetch(`/usuarios/senha/${idUsuario}`, {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    senhaAtualServer: senhaAtualVar,
-                    novaSenhaServer: novaSenhaVar
-                })
-            }).then(function (resposta) {
-                resposta.text().then(function (texto) {
-                    if (resposta.ok) {
-                        // limpa os campos e mostra a mensagem em verde
-                        document.getElementById("ipt_senha_atual").value = "";
-                        document.getElementById("ipt_nova_senha").value = "";
-                        document.getElementById("ipt_confirmar_senha").value = "";
-
-                        mensagemSenha.classList.add("mensagem_sucesso");
-                    }
-
-                    mostrarMensagem("mensagem_senha", texto);
-                });
-            }).catch(function (erro) {
-                console.log(erro);
-                mostrarMensagem("mensagem_senha", "Não foi possível conectar ao servidor.");
-            });
-        }
-
-        // 6. RESUMO DA LEITURA (capítulos lidos e livros concluídos)
+        // 5. RESUMO DA LEITURA (capítulos lidos e livros concluídos)
 
         // Usa a mesma rota do Início e do Progresso (GET /leituras/progresso)
         function carregarResumo() {
@@ -645,7 +531,7 @@
                 });
         }
 
-        // 7. INÍCIO: o perfil só é carregado depois dos livros, para o select já ter as opções
+        // 6. INÍCIO: o perfil só é carregado depois dos livros, para o select já ter as opções
 
         carregarLivros()
             .then(function () {

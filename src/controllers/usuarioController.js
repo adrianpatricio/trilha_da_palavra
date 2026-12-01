@@ -185,47 +185,6 @@ function atualizarPerfil(req, res) {
     }
 }
 
-// Troca a senha, conferindo antes a senha atual
-function alterarSenha(req, res) {
-    var idUsuario = req.params.idUsuario;
-    var senhaAtual = req.body.senhaAtualServer;
-    var novaSenha = req.body.novaSenhaServer;
-
-    if (senhaAtual == undefined || senhaAtual == "") {
-        res.status(400).send("Informe sua senha atual.");
-    } else if (novaSenha == undefined || novaSenha.length < 6) {
-        res.status(400).send("A nova senha deve ter no mínimo 6 caracteres.");
-    } else if (novaSenha == senhaAtual) {
-        res.status(400).send("A nova senha precisa ser diferente da atual.");
-    } else {
-
-        // Primeiro confere a senha atual; só depois salva a nova
-        usuarioModel.buscarSenha(idUsuario)
-            .then(
-                function (resultado) {
-                    if (resultado.length == 0) {
-                        res.status(404).send("Usuário não encontrado.");
-                    } else if (resultado[0].senha_usuario != senhaAtual) {
-                        res.status(401).send("Senha atual incorreta.");
-                    } else {
-                        return usuarioModel.atualizarSenha(idUsuario, novaSenha)
-                            .then(
-                                function () {
-                                    res.status(200).send("Senha alterada.");
-                                }
-                            );
-                    }
-                }
-            ).catch(
-                function (erro) {
-                    console.log("\nHouve um erro ao alterar a senha! Erro: ", erro.sqlMessage);
-
-                    res.status(500).json(erro.sqlMessage);
-                }
-            );
-    }
-}
-
 // 1 MB de imagem vira cerca de 1,4 milhão de caracteres em base64
 var tamanhoMaximoFoto = 1400000;
 
@@ -289,7 +248,6 @@ module.exports = {
     cadastrar,
     buscarPerfil,
     atualizarPerfil,
-    alterarSenha,
     salvarFoto,
     removerFoto
 }

@@ -101,11 +101,6 @@ main h2 {
     font-weight: 800;
 }
 
-.email_perfil {
-    font-size: 14px;
-    color: var(--texto_secundario);
-}
-
 .resumo_perfil {
     display: flex;
     flex-direction: column;
@@ -186,12 +181,6 @@ main h2 {
     gap: var(--espaco_14);
 }
 
-.campos_senha {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--espaco_14);
-}
-
 .campo {
     display: flex;
     flex-direction: column;
@@ -230,30 +219,6 @@ main h2 {
     cursor: pointer;
 }
 
-/* e-mail bloqueado, com o cadeado dentro do campo */
-.campo_bloqueado {
-    position: relative;
-}
-
-.campo_bloqueado input {
-    padding-right: var(--espaco_40);
-    background-color: var(--fundo_pagina);
-    color: var(--texto_secundario);
-    cursor: not-allowed;
-}
-
-.campo_bloqueado svg {
-    position: absolute;
-    top: var(--espaco_16);
-    right: var(--espaco_14);
-    color: var(--texto_secundario);
-}
-
-.dica_campo {
-    font-size: 13px;
-    color: var(--texto_secundario);
-}
-
 /* MENSAGENS DE ERRO (aparecem com a classe "ativa", do sessao.js) */
 
 .mensagem_erro {
@@ -269,7 +234,7 @@ main h2 {
     display: block;
 }
 
-/* mesma caixa, em verde, quando deu certo (ex.: "Senha alterada.") */
+/* mesma caixa, em verde, quando deu certo */
 .mensagem_erro.mensagem_sucesso {
     background-color: var(--verde_suave);
     color: var(--verde_escuro);
@@ -395,11 +360,6 @@ main h2 {
 
 .botao:hover {
     background-color: var(--fundo_pagina);
-}
-
-/* "Alterar senha" fica à esquerda, do tamanho do texto */
-.card_formulario > .botao {
-    align-self: flex-start;
 }
 
 .botao_foto {

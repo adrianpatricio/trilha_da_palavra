@@ -46,28 +46,6 @@ function atualizarPerfil(idUsuario, nome, livroFavorito, avatar) {
     return database.executar(instrucaoSql, [nome, livroFavorito, avatar, idUsuario]);
 }
 
-// Senha salva, para conferir a "senha atual" antes de trocar
-function buscarSenha(idUsuario) {
-    var instrucaoSql = `
-        SELECT senha_usuario FROM usuario WHERE id_usuario = ?;
-    `;
-
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
-
-    return database.executar(instrucaoSql, [idUsuario]);
-}
-
-// Grava a nova senha
-function atualizarSenha(idUsuario, novaSenha) {
-    var instrucaoSql = `
-        UPDATE usuario SET senha_usuario = ? WHERE id_usuario = ?;
-    `;
-
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
-
-    return database.executar(instrucaoSql, [novaSenha, idUsuario]);
-}
-
 // Salva a foto (texto base64) ou apaga a foto, quando recebe null
 function atualizarFoto(idUsuario, foto) {
     var instrucaoSql = `
@@ -84,7 +62,5 @@ module.exports = {
     cadastrar,
     buscarPerfil,
     atualizarPerfil,
-    buscarSenha,
-    atualizarSenha,
     atualizarFoto
 };

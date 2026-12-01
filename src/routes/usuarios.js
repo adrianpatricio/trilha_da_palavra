@@ -13,7 +13,7 @@ router.post("/autenticar", function (req, res) {
     usuarioController.autenticar(req, res);
 });
 
-// perfil: buscar dados, salvar nome/livro/avatar, trocar senha e foto
+// perfil: buscar dados, salvar nome/livro/avatar e foto
 // :idUsuario = número do usuário que vem no endereço (req.params.idUsuario)
 router.get("/perfil/:idUsuario", function (req, res) {
     usuarioController.buscarPerfil(req, res);
@@ -21,10 +21,6 @@ router.get("/perfil/:idUsuario", function (req, res) {
 
 router.put("/atualizar/:idUsuario", function (req, res) {
     usuarioController.atualizarPerfil(req, res);
-});
-
-router.put("/senha/:idUsuario", function (req, res) {
-    usuarioController.alterarSenha(req, res);
 });
 
 router.put("/foto/:idUsuario", function (req, res) {
