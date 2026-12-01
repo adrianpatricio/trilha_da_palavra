@@ -382,7 +382,7 @@ main ul {
     transition: 0.3s width;
 }
 
-/* GRADE DE CAPÍTULOS: 10 colunas, como no trilha_v3 */
+/* GRADE DE CAPÍTULOS: 10 colunas */
 
 .grade_capitulos {
     display: grid;

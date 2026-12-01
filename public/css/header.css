@@ -1,6 +1,6 @@
 /* HEADER - HEADER.JS */
 
-/* links de todo o site (regra antiga, usada também pelas páginas) */
+/* links de todo o site */
 a {
     display: inline-flex;
     text-decoration: none;
@@ -136,7 +136,7 @@ a {
     box-shadow: none;
 }
 
-/* MENU LATERAL (INÍCIO DO LEITOR E BÍBLIA) */
+/* MENU LATERAL (INÍCIO DO LEITOR, BÍBLIA, PROGRESSO E PERFIL) */
 
 /* fica à esquerda, com a altura da tela, e não rola junto com a página */
 #header.header_lateral {

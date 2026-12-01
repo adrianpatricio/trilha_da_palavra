@@ -26,7 +26,6 @@ function executar(instrucao, valores) {
                 reject(erro);
                 return;
             }
-            console.log(resultados);
             resolve(resultados);
         });
         conexao.on('error', function (erro) {

@@ -56,17 +56,6 @@ main > section {
     color: var(--texto_secundario);
 }
 
-/* espaço tracejado com o texto que ainda falta escrever */
-.espaco_vazio {
-    padding: var(--espaco_10) var(--espaco_12);
-    background-color: var(--cobre_suave);
-    border: 1px dashed var(--cobre);
-    border-radius: 10px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--cobre_escuro);
-}
-
 .etiquetas {
     display: flex;
     flex-wrap: wrap;

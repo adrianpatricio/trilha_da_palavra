@@ -1,5 +1,7 @@
 var database = require("../database/config");
 
+// ===== LIVROS E CAPÍTULOS =====
+
 // Todos os livros com a contagem de capítulos lidos pelo usuário.
 // LEFT JOIN com o filtro do usuário no ON: livros sem leitura também aparecem, com 0.
 function listarLivros(idUsuario) {
@@ -45,6 +47,8 @@ function buscarLivro(idLivro) {
     return database.executar(instrucaoSql, [idLivro]);
 }
 
+// ===== MARCAR E DESMARCAR =====
+
 // Grava a leitura com a data de hoje do banco (CURDATE)
 function marcar(idUsuario, idLivro, capitulo) {
     var instrucaoSql = `
@@ -85,6 +89,8 @@ function desmarcar(idUsuario, idLivro, capitulo) {
 
     return database.executar(instrucaoSql, [idUsuario, idLivro, capitulo]);
 }
+
+// ===== PROGRESSO (dashboard) =====
 
 // Leitura mais recente; dias_atras = quantos dias se passaram (0 = hoje)
 function buscarUltimaLeitura(idUsuario) {

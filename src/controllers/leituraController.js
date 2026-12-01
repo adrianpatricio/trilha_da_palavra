@@ -1,5 +1,7 @@
 var leituraModel = require("../models/leituraModel");
 
+// ===== LIVROS E CAPÍTULOS =====
+
 // Os 66 livros com quantos capítulos o usuário já leu em cada um
 function listarLivros(req, res) {
     var idUsuario = req.params.idUsuario;
@@ -38,6 +40,8 @@ function listarCapitulos(req, res) {
             }
         );
 }
+
+// ===== MARCAR E DESMARCAR =====
 
 // Marca um capítulo como lido, depois de conferir se ele existe no livro
 function marcar(req, res) {
@@ -168,6 +172,8 @@ function desmarcar(req, res) {
             }
         );
 }
+
+// ===== PROGRESSO (dashboard) =====
 
 // Próxima leitura = o primeiro capítulo ainda não lido, na ordem da Bíblia.
 // Fica separada para ser usada também pela página Progresso.
