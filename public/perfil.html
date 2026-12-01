@@ -252,10 +252,12 @@
     </main>
 
     <script>
+        // id do usuário logado, guardado no login
         var idUsuario = sessionStorage.ID_USUARIO;
 
         // 1. LIVROS DO SELECT "LIVRO FAVORITO"
 
+        // Busca os 66 livros (GET /leituras/livros) e cria as opções, separadas por testamento
         function carregarLivros() {
             return fetch(`/leituras/livros/${idUsuario}`)
                 .then(function (resposta) {
@@ -291,6 +293,7 @@
             return iniciais.toUpperCase();
         }
 
+        // Busca os dados da conta (GET /usuarios/perfil)
         function carregarPerfil() {
             return fetch(`/usuarios/perfil/${idUsuario}`)
                 .then(function (resposta) {
@@ -307,6 +310,7 @@
         // Avatar marcado agora na grade (pode ser diferente do salvo até clicar em "Salvar")
         var avatarEscolhido = "inicial";
 
+        // Preenche o cartão e o formulário com os dados que vieram do servidor
         function mostrarPerfil(perfil) {
             var livro = "";
 
@@ -429,6 +433,7 @@
             verificarAlteracoes();
         }
 
+        // Salva nome, livro favorito e avatar (PUT /usuarios/atualizar)
         function salvarPerfil() {
             var nomeVar = document.getElementById("ipt_nome").value.trim();
             var livroVar = document.getElementById("slc_livros").value;
@@ -519,6 +524,7 @@
             leitor.readAsDataURL(arquivo);
         }
 
+        // Envia a foto em texto base64 (PUT /usuarios/foto)
         function enviarFoto(fotoTexto) {
             fetch(`/usuarios/foto/${idUsuario}`, {
                 method: "PUT",
@@ -542,6 +548,7 @@
             });
         }
 
+        // Apaga a foto e volta a mostrar o avatar (DELETE /usuarios/foto)
         function removerFoto() {
             fetch(`/usuarios/foto/${idUsuario}`, {
                 method: "DELETE"
@@ -561,6 +568,7 @@
 
         // 5. ALTERAR A SENHA
 
+        // Confere os campos no navegador e envia a troca (PUT /usuarios/senha)
         function alterarSenha() {
             var senhaAtualVar = document.getElementById("ipt_senha_atual").value;
             var novaSenhaVar = document.getElementById("ipt_nova_senha").value;
@@ -622,6 +630,7 @@
 
         // 6. RESUMO DA LEITURA (capítulos lidos e livros concluídos)
 
+        // Usa a mesma rota do Início e do Progresso (GET /leituras/progresso)
         function carregarResumo() {
             fetch(`/leituras/progresso/${idUsuario}`)
                 .then(function (resposta) {

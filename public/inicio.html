@@ -141,12 +141,13 @@
     </main>
 
     <script>
+        // id do usuário logado (guardado no login) e a próxima leitura que vem do servidor
         var idUsuario = sessionStorage.ID_USUARIO;
         var proxima = null;
 
         // "BOM DIA", "BOA TARDE" ou "BOA NOITE", conforme a hora, com o nome da pessoa.
         function mostrarSaudacao() {
-            var hora = new Date().getHours();
+            var hora = new Date().getHours(); // data e a hora do computador
             var saudacao = "BOA NOITE";
 
             if (hora < 12) {
@@ -158,6 +159,7 @@
             document.getElementById("saudacao").textContent = saudacao + ", " + sessionStorage.NOME_USUARIO.toUpperCase();
         }
 
+        // Pede ao servidor os números do card e a próxima leitura (GET /leituras/progresso)
         function carregarProgresso() {
             fetch(`/leituras/progresso/${idUsuario}`)
                 .then(function (resposta) {
@@ -172,6 +174,7 @@
                 });
         }
 
+        // Escreve os números da resposta em cada caixa, pelo id
         function mostrarProgresso(dados) {
             proxima = dados.proxima;
 
@@ -180,6 +183,8 @@
             var textoPorcentagem = porcentagem.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
 
             document.getElementById("kpi_porcentagem").textContent = textoPorcentagem;
+
+            // pinta o anel de verde até a porcentagem lida
             document.getElementById("anel_progresso").style.background = `conic-gradient(var(--verde) 0 ${porcentagem}%, var(--verde_suave) ${porcentagem}% 100%)`;
             document.getElementById("kpi_capitulos_total").textContent = `${dados.capitulosLidos.toLocaleString("pt-BR")} de ${dados.totalCapitulos.toLocaleString("pt-BR")} capítulos`;
 
@@ -190,6 +195,7 @@
             mostrarProxima();
         }
 
+        // Card da próxima leitura; sem próxima (null), a Bíblia já foi lida inteira
         function mostrarProxima() {
             var nome = document.getElementById("proxima_nome");
             var detalhe = document.getElementById("proxima_detalhe");
@@ -246,6 +252,7 @@
             });
         }
 
+        // ao abrir a página
         mostrarSaudacao();
         carregarProgresso();
     </script>

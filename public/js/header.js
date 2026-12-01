@@ -1,5 +1,6 @@
 var header = document.getElementById("header");
 
+// qual página está aberta (data-pagina do <header>) e o nome guardado no login
 var pagina = header.dataset.pagina;
 var nomeUsuario = sessionStorage.NOME_USUARIO;
 
@@ -231,6 +232,7 @@ function abrirMenuConta() {
     document.getElementById("btn_menu_conta").classList.toggle("aberto");
 }
 
+// Sair: esvazia o sessionStorage e volta para o login
 function sair() {
     sessionStorage.clear();
     window.location = "./login.html";

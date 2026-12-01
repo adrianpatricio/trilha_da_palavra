@@ -1,5 +1,7 @@
 var database = require("../database/config");
 
+// Todos os livros com a contagem de capítulos lidos pelo usuário.
+// LEFT JOIN com o filtro do usuário no ON: livros sem leitura também aparecem, com 0.
 function listarLivros(idUsuario) {
     var instrucaoSql = `
         SELECT
@@ -21,6 +23,7 @@ function listarLivros(idUsuario) {
     return database.executar(instrucaoSql, [idUsuario]);
 }
 
+// Capítulos lidos de um livro, em ordem crescente
 function listarCapitulos(idUsuario, idLivro) {
     var instrucaoSql = `
         SELECT capitulo FROM leitura WHERE fk_usuario = ? AND fk_livro = ? ORDER BY capitulo;
@@ -31,6 +34,7 @@ function listarCapitulos(idUsuario, idLivro) {
     return database.executar(instrucaoSql, [idUsuario, idLivro]);
 }
 
+// Quantidade de capítulos do livro, para validar o capítulo antes de gravar
 function buscarLivro(idLivro) {
     var instrucaoSql = `
         SELECT id_livro, quantidade_capitulos FROM livro WHERE id_livro = ?;
@@ -41,6 +45,7 @@ function buscarLivro(idLivro) {
     return database.executar(instrucaoSql, [idLivro]);
 }
 
+// Grava a leitura com a data de hoje do banco (CURDATE)
 function marcar(idUsuario, idLivro, capitulo) {
     var instrucaoSql = `
         INSERT INTO leitura (fk_usuario, fk_livro, capitulo, data_leitura) VALUES (?, ?, ?, CURDATE());
@@ -51,6 +56,7 @@ function marcar(idUsuario, idLivro, capitulo) {
     return database.executar(instrucaoSql, [idUsuario, idLivro, capitulo]);
 }
 
+// Grava vários capítulos em um único INSERT: um "(?, ?, ?, CURDATE())" para cada capítulo
 function marcarVarios(idUsuario, idLivro, capitulos) {
     var linhas = [];
     var valores = [];
@@ -69,6 +75,7 @@ function marcarVarios(idUsuario, idLivro, capitulos) {
     return database.executar(instrucaoSql, valores);
 }
 
+// Apaga a leitura de um capítulo
 function desmarcar(idUsuario, idLivro, capitulo) {
     var instrucaoSql = `
         DELETE FROM leitura WHERE fk_usuario = ? AND fk_livro = ? AND capitulo = ?;
@@ -79,6 +86,7 @@ function desmarcar(idUsuario, idLivro, capitulo) {
     return database.executar(instrucaoSql, [idUsuario, idLivro, capitulo]);
 }
 
+// Leitura mais recente; dias_atras = quantos dias se passaram (0 = hoje)
 function buscarUltimaLeitura(idUsuario) {
     var instrucaoSql = `
         SELECT livro.nome_livro, leitura.capitulo,
@@ -95,6 +103,7 @@ function buscarUltimaLeitura(idUsuario) {
     return database.executar(instrucaoSql, [idUsuario]);
 }
 
+// Quantos capítulos foram lidos em cada dia, do mais recente ao mais antigo
 function listarLeiturasPorDia(idUsuario) {
     var instrucaoSql = `
         SELECT DATEDIFF(CURDATE(), data_leitura) AS dias_atras, COUNT(*) AS capitulos

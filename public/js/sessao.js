@@ -1,4 +1,4 @@
-// sessão
+// sessão: sem ID_USUARIO no sessionStorage (sem login), volta para o login
 function exigirLogin() {
     if (sessionStorage.ID_USUARIO == undefined) {
         window.location = "./login.html";

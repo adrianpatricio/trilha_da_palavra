@@ -9,6 +9,7 @@ var mySqlConfig = {
     port: process.env.DB_PORT
 };
 
+// Abre a conexão, executa o SQL (valores entram no lugar dos ?) e devolve o resultado.
 function executar(instrucao, valores) {
 
     if (process.env.AMBIENTE_PROCESSO !== "producao" && process.env.AMBIENTE_PROCESSO !== "desenvolvimento") {

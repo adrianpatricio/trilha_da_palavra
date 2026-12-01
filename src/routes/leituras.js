@@ -3,6 +3,7 @@ var router = express.Router();
 
 var leituraController = require("../controllers/leituraController");
 
+// consultas (GET): livros com capítulos lidos, capítulos de um livro, próxima leitura e progresso
 router.get("/livros/:idUsuario", function (req, res) {
     leituraController.listarLivros(req, res);
 });
@@ -19,6 +20,7 @@ router.get("/progresso/:idUsuario", function (req, res) {
     leituraController.buscarProgresso(req, res);
 });
 
+// gravações: marcar um capítulo, marcar o livro inteiro e desmarcar
 router.post("/marcar", function (req, res) {
     leituraController.marcar(req, res);
 });

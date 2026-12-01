@@ -202,6 +202,7 @@
 
             mostrarPeriodo();
 
+            // dia sem leitura fica bege claro; dia com leitura, verde
             var cores = [];
 
             for (let i = 0; i < capitulosPorDia.length; i++) {
@@ -408,6 +409,7 @@
     </script>
 
     <script>
+        // id do usuário logado, guardado no login
         var idUsuario = sessionStorage.ID_USUARIO;
 
         // Mostra números no padrão brasileiro: 1.189 e 1,7
@@ -415,6 +417,7 @@
             return numero.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
         }
 
+        // Escreve na tela os números que vieram de /leituras/progresso
         function mostrarProgresso(dados) {
             var porcentagem = dados.capitulosLidos / dados.totalCapitulos * 100;
             var faltam = dados.totalCapitulos - dados.capitulosLidos;
@@ -515,6 +518,8 @@
             document.getElementById("grafico_media").textContent = textoPrevisao;
         }
 
+        // Ao abrir a página: pede o progresso (cards, KPIs e gráfico por dia).
+        // cache: "no-store" = sempre busca dados novos, sem usar uma resposta guardada
         fetch(`/leituras/progresso/${idUsuario}`, { cache: "no-store" }).then(function (response) {
             if (response.ok) {
                 response.json().then(function (resposta) {

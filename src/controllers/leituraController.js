@@ -1,5 +1,6 @@
 var leituraModel = require("../models/leituraModel");
 
+// Os 66 livros com quantos capítulos o usuário já leu em cada um
 function listarLivros(req, res) {
     var idUsuario = req.params.idUsuario;
 
@@ -18,6 +19,7 @@ function listarLivros(req, res) {
         );
 }
 
+// Capítulos já lidos de um livro (usados para pintar a grade da página Bíblia)
 function listarCapitulos(req, res) {
     var idUsuario = req.params.idUsuario;
     var idLivro = req.params.idLivro;
@@ -37,6 +39,7 @@ function listarCapitulos(req, res) {
         );
 }
 
+// Marca um capítulo como lido, depois de conferir se ele existe no livro
 function marcar(req, res) {
     var idUsuario = req.body.idUsuarioServer;
     var idLivro = req.body.idLivroServer;
@@ -68,6 +71,7 @@ function marcar(req, res) {
         )
         .catch (
             function (erro) {
+                // ER_DUP_ENTRY: o banco recusou porque o capítulo já estava marcado (UNIQUE)
                 if (erro.code == "ER_DUP_ENTRY") {
                     res.status(409).send("Este capítulo já está marcado.");
                 } else {
@@ -79,6 +83,7 @@ function marcar(req, res) {
         );
 }
 
+// Marca de uma vez todos os capítulos do livro que ainda faltam
 function marcarLivro(req, res) {
     var idUsuario = req.body.idUsuarioServer;
     var idLivro = req.body.idLivroServer;
@@ -101,6 +106,7 @@ function marcarLivro(req, res) {
                 return leituraModel.listarCapitulos(idUsuario, idLivro)
                     .then(
                         function (lidos) {
+                            // monta a lista dos capítulos que ainda não foram lidos
                             var faltam = [];
 
                             for (var cap = 1; cap <= livro[0].quantidade_capitulos; cap++) {
@@ -142,6 +148,7 @@ function marcarLivro(req, res) {
         );
 }
 
+// Apaga a leitura de um capítulo
 function desmarcar(req, res) {
     var idUsuario = req.params.idUsuario;
     var idLivro = req.params.idLivro;
@@ -168,6 +175,7 @@ function calcularProxima(idUsuario) {
     return leituraModel.listarLivros(idUsuario)
         .then(
             function (livros) {
+                // primeiro livro ainda não concluído
                 var livro = null;
 
                 for (var i = 0; i < livros.length; i++) {
@@ -186,6 +194,7 @@ function calcularProxima(idUsuario) {
                 return leituraModel.listarCapitulos(idUsuario, livro.id_livro)
                     .then(
                         function (lidos) {
+                            // primeiro capítulo não lido (os lidos vêm em ordem crescente)
                             var capitulo = 1;
 
                             for (var i = 0; i < lidos.length; i++) {
@@ -208,6 +217,7 @@ function calcularProxima(idUsuario) {
         );
 }
 
+// Próxima leitura, usada pela página Bíblia
 function buscarProxima(req, res) {
     var idUsuario = req.params.idUsuario;
 
@@ -226,9 +236,11 @@ function buscarProxima(req, res) {
         );
 }
 
+// Todos os números das páginas Início, Progresso e Perfil, em uma única resposta
 function buscarProgresso(req, res) {
     var idUsuario = req.params.idUsuario;
 
+    // faz as 4 consultas ao mesmo tempo e espera todas terminarem
     Promise.all([
         leituraModel.listarLivros(idUsuario),
         leituraModel.buscarUltimaLeitura(idUsuario),
@@ -294,6 +306,7 @@ function buscarProgresso(req, res) {
                     }
                 }
 
+                // Última leitura registrada (null se ainda não houver nenhuma)
                 var ultimaLeitura = null;
 
                 if (ultima.length > 0) {

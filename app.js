@@ -5,6 +5,7 @@ var caminho_env = ambiente_processo === 'producao' ? '.env' : '.env.dev';
 // Acima, temos o uso do operador ternário para definir o caminho do arquivo .env
 // A sintaxe do operador ternário é: condição ? valor_se_verdadeiro : valor_se_falso
 
+// carrega as variáveis do .env (porta, host e dados do banco)
 require("dotenv").config({ path: caminho_env });
 
 var express = require("express");
@@ -15,6 +16,7 @@ var HOST_APP = process.env.APP_HOST;
 
 var app = express();
 
+// arquivos de rotas de cada grupo de endereços
 var indexRouter = require("./src/routes/index");
 var usuarioRouter = require("./src/routes/usuarios");
 var leituraRouter = require("./src/routes/leituras");
@@ -22,14 +24,18 @@ var leituraRouter = require("./src/routes/leituras");
 // limite de 2mb para caber a foto do perfil (o padrão do Express é 100kb)
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: false }));
+
+// entrega os arquivos da pasta public (HTML, CSS, JS e imagens)
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(cors());
 
+// endereços que começam com /usuarios ou /leituras vão para o arquivo de rotas correspondente
 app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
 app.use("/leituras", leituraRouter);
 
+// liga o servidor na porta do .env
 app.listen(PORTA_APP, function () {
     console.log(`
     ##   ##  ######   #####             ####       ##     ######     ##              ##  ##    ####    ######  

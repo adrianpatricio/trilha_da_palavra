@@ -1,5 +1,6 @@
 var database = require("../database/config")
 
+// Usuário com este e-mail (usado no login)
 function buscarEmail(email) {
     var instrucaoSql = `
         SELECT id_usuario, nome_usuario, email_usuario, senha_usuario FROM usuario WHERE email_usuario = ?;
@@ -10,6 +11,7 @@ function buscarEmail(email) {
     return database.executar(instrucaoSql, [email]);
 }
 
+// Grava o novo usuário; avatar e data de cadastro usam os valores padrão da tabela
 function cadastrar(nome, email, senha, livroFavorito) {
     var instrucaoSql = `
         INSERT INTO usuario (nome_usuario, email_usuario, senha_usuario, fk_livro_favorito) VALUES (?, ?, ?, ?);
@@ -20,6 +22,7 @@ function cadastrar(nome, email, senha, livroFavorito) {
     return database.executar(instrucaoSql, [nome, email, senha, livroFavorito]);
 }
 
+// Dados do perfil; DATE_FORMAT devolve a data já no formato dd/mm/aaaa
 function buscarPerfil(idUsuario) {
     var instrucaoSql = `
         SELECT nome_usuario, email_usuario, avatar_usuario, foto_usuario, fk_livro_favorito,
@@ -54,6 +57,7 @@ function buscarSenha(idUsuario) {
     return database.executar(instrucaoSql, [idUsuario]);
 }
 
+// Grava a nova senha
 function atualizarSenha(idUsuario, novaSenha) {
     var instrucaoSql = `
         UPDATE usuario SET senha_usuario = ? WHERE id_usuario = ?;

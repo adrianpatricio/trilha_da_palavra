@@ -8,10 +8,13 @@ router.post("/cadastrar", function (req, res) {
     usuarioController.cadastrar(req, res);
 })
 
+// login
 router.post("/autenticar", function (req, res) {
     usuarioController.autenticar(req, res);
 });
 
+// perfil: buscar dados, salvar nome/livro/avatar, trocar senha e foto
+// :idUsuario = número do usuário que vem no endereço (req.params.idUsuario)
 router.get("/perfil/:idUsuario", function (req, res) {
     usuarioController.buscarPerfil(req, res);
 });

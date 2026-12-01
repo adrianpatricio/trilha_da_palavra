@@ -1,5 +1,6 @@
 var usuarioModel = require("../models/usuarioModel");
 
+// Login: busca o usuário pelo e-mail e confere a senha
 function autenticar(req, res) {
     var email = req.body.emailServer;
     var senha = req.body.senhaServer;
@@ -14,6 +15,7 @@ function autenticar(req, res) {
             .then(
                 function (resultado) {
                     if (resultado.length == 1 && resultado[0].senha_usuario == senha) {
+                        // dados que o login.html guarda no sessionStorage
                         res.json({
                             id: resultado[0].id_usuario,
                             nome: resultado[0].nome_usuario,
@@ -80,6 +82,7 @@ function validarSenha(senha) {
     return erros.join("\n");
 }
 
+// Cadastro: valida os campos e grava o novo usuário
 function cadastrar(req, res) {
     var nome = req.body.nomeServer;
     var email = req.body.emailServer;
@@ -107,6 +110,7 @@ function cadastrar(req, res) {
                 }
             ).catch(
                 function (erro) {
+                    // ER_DUP_ENTRY: o e-mail já existe (coluna UNIQUE)
                     if (erro.code == "ER_DUP_ENTRY") {
                         res.status(409).send("Este e-mail já está cadastrado.");
                     } else {
@@ -119,6 +123,7 @@ function cadastrar(req, res) {
     }
 }
 
+// Dados do perfil (perfil, menu da conta e data de cadastro no Progresso)
 function buscarPerfil(req, res) {
     var idUsuario = req.params.idUsuario;
 
@@ -143,6 +148,7 @@ function buscarPerfil(req, res) {
 // Avatares que existem no site (os mesmos "data-avatar" do perfil.html)
 var avataresValidos = ["inicial", "jesus", "maria", "jose", "moises", "davi", "ester", "daniel", "pedro", "paulo", "joao_batista"];
 
+// Salva nome, livro favorito e avatar
 function atualizarPerfil(req, res) {
     var idUsuario = req.params.idUsuario;
     var nome = req.body.nomeServer;
@@ -179,6 +185,7 @@ function atualizarPerfil(req, res) {
     }
 }
 
+// Troca a senha, conferindo antes a senha atual
 function alterarSenha(req, res) {
     var idUsuario = req.params.idUsuario;
     var senhaAtual = req.body.senhaAtualServer;
@@ -222,6 +229,7 @@ function alterarSenha(req, res) {
 // 1 MB de imagem vira cerca de 1,4 milhão de caracteres em base64
 var tamanhoMaximoFoto = 1400000;
 
+// Salva a foto personalizada (imagem em texto base64)
 function salvarFoto(req, res) {
     var idUsuario = req.params.idUsuario;
     var foto = req.body.fotoServer;
@@ -253,6 +261,7 @@ function salvarFoto(req, res) {
     }
 }
 
+// Apaga a foto personalizada
 function removerFoto(req, res) {
     var idUsuario = req.params.idUsuario;
 

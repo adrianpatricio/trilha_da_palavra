@@ -143,6 +143,7 @@
     <script>
         var idUsuario = sessionStorage.ID_USUARIO;
 
+        // dados que vêm do servidor e o que está aberto na tela
         var livros = [];
         var proxima = null;
         var idLivroAtual = null;
@@ -155,6 +156,7 @@
 
         // 1. BUSCAR DADOS NO BANCO
 
+        // Os 66 livros com os capítulos lidos (GET /leituras/livros)
         function carregarLivros() {
             return fetch(`/leituras/livros/${idUsuario}`)
                 .then(function (resposta) {
@@ -165,6 +167,7 @@
                 });
         }
 
+        // Próxima leitura (GET /leituras/proxima)
         function carregarProxima() {
             return fetch(`/leituras/proxima/${idUsuario}`)
                 .then(function (resposta) {
@@ -175,6 +178,7 @@
                 });
         }
 
+        // Capítulos lidos do livro aberto (GET /leituras/capitulos); guarda só os números
         function carregarCapitulos() {
             return fetch(`/leituras/capitulos/${idUsuario}/${idLivroAtual}`)
                 .then(function (resposta) {
@@ -236,6 +240,7 @@
             }
         }
 
+        // Lista lateral de livros, filtrada pela busca ou pelo testamento
         function mostrarLista() {
             var busca = semAcento(document.getElementById("ipt_busca").value.trim());
             var titulo = document.getElementById("lista_titulo");
@@ -297,6 +302,7 @@
             document.getElementById("lista_livros").innerHTML = html;
         }
 
+        // Livro aberto: título, barra de progresso e grade de capítulos
         function mostrarLivro() {
             var livro = buscarLivroPorId(idLivroAtual);
             var lidos = capitulosLidos.length;
@@ -313,6 +319,7 @@
             document.getElementById("livro_progresso").textContent = `${lidos} de ${livro.quantidade_capitulos} capítulos lidos · ${porcentagem}%`;
             document.getElementById("livro_barra").style.width = porcentagem + "%";
 
+            // um botão por capítulo: lido (verde), próxima leitura (tracejado) ou não lido
             for (var cap = 1; cap <= livro.quantidade_capitulos; cap++) {
                 var classes = "capitulo";
                 var conteudo = cap;
@@ -336,6 +343,7 @@
 
         // 3. AÇÕES DO USUÁRIO
 
+        // Abre um livro: busca os capítulos lidos e redesenha a lista e a grade
         function abrirLivro(idLivro) {
             idLivroAtual = idLivro;
             testamentoAtual = buscarLivroPorId(idLivro).testamento;
@@ -370,6 +378,7 @@
             });
         }
 
+        // Clique no capítulo: se já está lido, desmarca (DELETE); se não, marca (POST)
         function alternarCapitulo(capitulo) {
             var pedido;
 
@@ -386,6 +395,7 @@
             pedido.then(atualizarTela);
         }
 
+        // Marca a próxima leitura sem precisar abrir o livro
         function marcarProxima() {
             enviarParaServidor("/leituras/marcar", "POST", {
                 idUsuarioServer: idUsuario,
@@ -394,6 +404,7 @@
             }).then(atualizarTela);
         }
 
+        // Marca todos os capítulos que faltam no livro aberto
         function marcarLivroInteiro() {
             enviarParaServidor("/leituras/marcar-livro", "POST", {
                 idUsuarioServer: idUsuario,
