@@ -354,6 +354,33 @@ body {
     height: 340px;
 }
 
+/* filtro de testamento: pílulas acima do gráfico dos livros */
+.filtro_testamento {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco_8);
+    margin-top: var(--espaco_16);
+}
+
+.filtro_botao {
+    padding: var(--espaco_6) var(--espaco_12);
+    background-color: var(--fundo_superficie);
+    border: 1px solid var(--borda_padrao);
+    border-radius: 999px;
+    font-family: var(--fonte_texto);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto_principal);
+    cursor: pointer;
+}
+
+/* botão ativo: mesmo verde da etiqueta_verde */
+.filtro_botao.ativo {
+    background-color: var(--verde_suave);
+    border-color: var(--verde_borda);
+    color: var(--verde_escuro);
+}
+
 /* "Destaques:" em negrito, na cor do texto principal */
 .grafico_descricao strong {
     font-weight: 700;

@@ -159,9 +159,14 @@
 
             <section class="grafico_livros">
                 <section class="grafico_topo">
-                    <p class="grafico_titulo">Os 66 livros</p>
+                    <p id="grafico_livros_titulo" class="grafico_titulo">Os livros do Antigo Testamento</p>
 
                     <p class="grafico_legenda">A altura de cada barra é proporcional ao número de capítulos do livro.</p>
+                </section>
+
+                <section class="filtro_testamento">
+                    <button id="btn_antigo" class="filtro_botao" onclick="filtrarTestamento('AT')">Antigo Testamento</button>
+                    <button id="btn_novo" class="filtro_botao" onclick="filtrarTestamento('NT')">Novo Testamento</button>
                 </section>
 
                 <section class="grafico_canvas">
@@ -287,17 +292,22 @@
             return `${quantidade} livros`;
         }
 
-        // Recebe do servidor a lista dos 66 livros, já na ordem da Bíblia.
-        function criarGraficoLivros(listaLivros) {
+        // Guarda o gráfico para destruir antes de criar de novo (senão o canvas dá erro)
+        var graficoLivros;
+
+        // Recebe a lista dos 66 livros, já na ordem da Bíblia, e o testamento ("AT" ou "NT") a mostrar.
+        function criarGraficoLivros(listaLivros, testamento) {
             var livros = [];
             var totalCapitulos = [];
             var capitulosLidos = [];
 
-            // Separa cada informação num vetor (mesma posição = mesmo livro)
+            // Separa cada informação num vetor (mesma posição = mesmo livro), só do testamento escolhido
             for (var i = 0; i < listaLivros.length; i++) {
-                livros.push(listaLivros[i].nome_livro);
-                totalCapitulos.push(listaLivros[i].quantidade_capitulos);
-                capitulosLidos.push(listaLivros[i].capitulos_lidos);
+                if (listaLivros[i].testamento == testamento) {
+                    livros.push(listaLivros[i].nome_livro);
+                    totalCapitulos.push(listaLivros[i].quantidade_capitulos);
+                    capitulosLidos.push(listaLivros[i].capitulos_lidos);
+                }
             }
 
             var concluidos = [];
@@ -329,7 +339,12 @@
                 }
             }
 
-            new Chart(document.getElementById("canvas_livros"), {
+            // Se já existe um gráfico, apaga antes de criar o novo
+            if (graficoLivros != undefined) {
+                graficoLivros.destroy();
+            }
+
+            graficoLivros = new Chart(document.getElementById("canvas_livros"), {
                 type: "bar",
                 data: {
                     labels: livros,
@@ -370,7 +385,7 @@
                                 autoSkip: false,
                                 maxRotation: 0,
                                 callback: function (valor, indice) {
-                                    if (indice == 0 || indice == 39 || indice == 65) {
+                                    if (indice == 0 || indice == livros.length - 1) {
                                         return livros[indice];
                                     }
                                     return "";
@@ -566,8 +581,8 @@
                     response.json().then(function (resposta) {
                         console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
 
-                        criarGraficoLivros(resposta);
-                        mostrarDestaques(resposta);
+                        listaLivrosCompleta = resposta;
+                        filtrarTestamento("AT");
                     });
                 } else {
                     console.error("Nenhum dado encontrado ou erro na API");
@@ -580,8 +595,27 @@
 
         buscarLivros();
 
-        // Destaques do gráfico e rodapé do KPI de livros, a partir da lista dos 66 livros.
-        function mostrarDestaques(listaLivros) {
+        // Guarda os 66 livros para o filtro não precisar buscar no servidor de novo
+        var listaLivrosCompleta;
+
+        // Mostra o gráfico, o título, os destaques e o botão ativo do testamento escolhido ("AT" ou "NT").
+        function filtrarTestamento(testamento) {
+            criarGraficoLivros(listaLivrosCompleta, testamento);
+            mostrarDestaques(listaLivrosCompleta, testamento);
+
+            if (testamento == "AT") {
+                document.getElementById("grafico_livros_titulo").textContent = "Os livros do Antigo Testamento";
+                document.getElementById("btn_antigo").classList.add("ativo");
+                document.getElementById("btn_novo").classList.remove("ativo");
+            } else {
+                document.getElementById("grafico_livros_titulo").textContent = "Os livros do Novo Testamento";
+                document.getElementById("btn_novo").classList.add("ativo");
+                document.getElementById("btn_antigo").classList.remove("ativo");
+            }
+        }
+
+        // Destaques do gráfico (só do testamento escolhido) e rodapé do KPI de livros (sempre os 66 livros).
+        function mostrarDestaques(listaLivros, testamento) {
             var nomesConcluidos = [];
             var iniciados = [];
             var maisPerto = null;
@@ -591,11 +625,19 @@
                 var lidos = livro.capitulos_lidos;
                 var total = livro.quantidade_capitulos;
 
+                // O KPI usa todos os livros; os destaques do gráfico, só os do testamento escolhido
+                var doTestamento = livro.testamento == testamento;
+
                 if (lidos == total) {
                     nomesConcluidos.push(livro.nome_livro);
-                    iniciados.push(`${livro.nome_livro} concluído (${lidos} de ${total})`);
+
+                    if (doTestamento) {
+                        iniciados.push(`${livro.nome_livro} concluído (${lidos} de ${total})`);
+                    }
                 } else if (lidos > 0) {
-                    iniciados.push(`${livro.nome_livro} em andamento (${lidos} de ${total})`);
+                    if (doTestamento) {
+                        iniciados.push(`${livro.nome_livro} em andamento (${lidos} de ${total})`);
+                    }
 
                     // Mais perto de terminar = o livro em andamento com menos capítulos faltando.
                     // Com "<" (e não "<="), no empate fica o primeiro na ordem da Bíblia.
