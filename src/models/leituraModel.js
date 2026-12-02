@@ -2,7 +2,6 @@ var database = require("../database/config");
 
 // ===== LIVROS E CAPÍTULOS =====
 
-// Todos os livros com a contagem de capítulos lidos pelo usuário.
 // LEFT JOIN com o filtro do usuário no ON: livros sem leitura também aparecem, com 0.
 function listarLivros(idUsuario) {
     var instrucaoSql = `

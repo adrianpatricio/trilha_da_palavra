@@ -241,8 +241,6 @@ function buscarProxima(req, res) {
             }
         );
 }
-
-// Todos os números das páginas Início, Progresso e Perfil, em uma única resposta
 function buscarProgresso(req, res) {
     var idUsuario = req.params.idUsuario;
 
