@@ -47,11 +47,13 @@
                         <strong id="kpi_membro_desde">-</strong>
                     </div>
 
+                    <!-- KPI 1: capítulos lidos -->
                     <div class="linha_resumo">
                         <span>Capítulos lidos</span>
                         <strong id="kpi_capitulos">0</strong>
                     </div>
 
+                    <!-- KPI 2: livros concluídos -->
                     <div class="linha_resumo">
                         <span>Livros concluídos</span>
                         <strong id="kpi_livros">0</strong>
@@ -523,7 +525,10 @@
                     return resposta.json();
                 })
                 .then(function (dados) {
+                    // KPI 1: capítulos lidos
                     document.getElementById("kpi_capitulos").textContent = dados.capitulosLidos.toLocaleString("pt-BR");
+
+                    // KPI 2: livros concluídos
                     document.getElementById("kpi_livros").textContent = dados.livrosConcluidos;
                 })
                 .catch(function (erro) {

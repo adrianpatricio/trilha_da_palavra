@@ -232,7 +232,7 @@ body {
     background-color: var(--verde_escuro);
 }
 
-/* KPIs: um card para cada indicador */
+/* KPIs: um card para cada indicador (KPI 1: capítulos, KPI 2: livros, KPI 3: sequência, KPI 4: últimos 7 dias) */
 
 .dash_kpi {
     display: grid;
@@ -298,7 +298,7 @@ body {
     color: var(--texto_secundario);
 }
 
-/* rodapé em destaque (quando a pessoa leu hoje): mesma fonte dos outros rodapés, só ganha o ▲ verde */
+/* KPI 3: rodapé em destaque (quando a pessoa leu hoje): mesma fonte dos outros rodapés, só ganha o ▲ verde */
 .kpi_rodape_destaque::before {
     content: "▲ ";
     color: var(--verde);

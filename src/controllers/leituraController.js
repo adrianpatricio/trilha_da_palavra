@@ -258,7 +258,7 @@ function buscarProgresso(req, res) {
                 var dias = resultados[2];
                 var proxima = resultados[3];
 
-                // Totais da Bíblia e de cada testamento
+                // KPI 1 (capítulos lidos) e KPI 2 (livros concluídos): totais da Bíblia e de cada testamento
                 var capitulosLidos = 0;
                 var totalCapitulos = 0;
                 var antigo = { lidos: 0, total: 0 };
@@ -282,7 +282,7 @@ function buscarProgresso(req, res) {
                     }
                 }
 
-                // Sequência: dias seguidos com leitura, contando de hoje (ou de ontem) para trás
+                // KPI 3 - Sequência: dias seguidos com leitura, contando de hoje (ou de ontem) para trás
                 var sequencia = 0;
 
                 if (dias.length > 0 && dias[0].dias_atras <= 1) {
@@ -297,7 +297,7 @@ function buscarProgresso(req, res) {
                     }
                 }
 
-                // Capítulos lidos de hoje até 6 dias atrás
+                // KPI 4 - Últimos 7 dias: capítulos lidos de hoje até 6 dias atrás
                 var ultimos7Dias = 0;
 
                 // Capítulos de cada um dos últimos 7 dias: posição 0 = 6 dias atrás, posição 6 = hoje

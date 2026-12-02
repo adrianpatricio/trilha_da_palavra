@@ -84,6 +84,7 @@
 
         <!-- KPIs: um card para cada indicador -->
         <section class="dash_kpi">
+            <!-- KPI 1: capítulos lidos -->
             <section class="kpis">
                 <p class="kpi_titulo">Capítulos lidos</p>
 
@@ -98,6 +99,7 @@
                 <p id="kpi_capitulos_detalhe" class="kpi_rodape">Carregando...</p>
             </section>
 
+            <!-- KPI 2: livros concluídos -->
             <section class="kpis">
                 <p class="kpi_titulo">Livros concluídos</p>
 
@@ -112,6 +114,7 @@
                 <p id="kpi_livros_detalhe" class="kpi_rodape">Carregando...</p>
             </section>
 
+            <!-- KPI 3: sequência de dias seguidos -->
             <section class="kpis">
                 <p class="kpi_titulo">Sequência</p>
 
@@ -126,6 +129,7 @@
                 <p id="kpi_sequencia_detalhe" class="kpi_rodape">Carregando...</p>
             </section>
 
+            <!-- KPI 4: capítulos lidos nos últimos 7 dias -->
             <section class="kpis">
                 <p class="kpi_titulo">Últimos 7 dias</p>
 
@@ -419,6 +423,7 @@
             }
 
             document.getElementById("grafico_periodo").textContent = periodo;
+            // KPI 4: período dos últimos 7 dias
             document.getElementById("kpi_semana_periodo").textContent = periodo;
         }
     </script>
@@ -485,14 +490,18 @@
                 document.getElementById("ultima_descricao").textContent = quando;
             }
 
-            // Indicadores
+            // KPI 1: capítulos lidos
             document.getElementById("kpi_capitulos").textContent = formatar(dados.capitulosLidos);
             document.getElementById("kpi_capitulos_total").textContent = `de ${formatar(dados.totalCapitulos)}`;
+
+            // KPI 2: livros concluídos
             document.getElementById("kpi_livros").textContent = dados.livrosConcluidos;
             document.getElementById("kpi_livros_total").textContent = `de ${dados.totalLivros}`;
+
+            // KPI 3: sequência
             document.getElementById("kpi_sequencia").textContent = dados.sequencia;
 
-            // Sequência: confere primeiro se existe leitura (sem ela, não existe diasAtras)
+            // KPI 3: confere primeiro se existe leitura (sem ela, não existe diasAtras)
             var sequenciaDetalhe = document.getElementById("kpi_sequencia_detalhe");
 
             if (dados.ultimaLeitura == null) {
@@ -507,11 +516,14 @@
             } else {
                 sequenciaDetalhe.textContent = "Marque uma leitura hoje para começar uma sequência.";
             }
+
+            // KPI 4: últimos 7 dias
             document.getElementById("kpi_semana").textContent = dados.ultimos7Dias;
 
+            // KPI 1: rodapé com a porcentagem lida e o que falta
             document.getElementById("kpi_capitulos_detalhe").textContent = `${formatar(porcentagem)}% da Bíblia · faltam ${formatar(faltam)} capítulos`;
 
-            // Média da semana: capítulos dos últimos 7 dias ÷ 7, sempre com uma casa decimal (3,0)
+            // KPI 4: média da semana: capítulos dos últimos 7 dias ÷ 7, sempre com uma casa decimal (3,0)
             var mediaSemana = dados.ultimos7Dias / 7;
             var mediaTexto = mediaSemana.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -560,6 +572,7 @@
                     response.json().then(function (resposta) {
                         console.log(`Dados recebidos: ${JSON.stringify(resposta.data_cadastro)}`);
 
+                        // KPI 1 e KPI 2: data do cadastro no subtítulo
                         document.getElementById("kpi_cadastro_capitulos").textContent = resposta.data_cadastro;
                         document.getElementById("kpi_cadastro_livros").textContent = resposta.data_cadastro;
                     });
@@ -614,7 +627,7 @@
             }
         }
 
-        // Destaques do gráfico (só do testamento escolhido) e rodapé do KPI de livros (sempre os 66 livros).
+        // Destaques do gráfico (só do testamento escolhido) e rodapé do KPI 2, de livros (sempre os 66 livros).
         function mostrarDestaques(listaLivros, testamento) {
             var nomesConcluidos = [];
             var iniciados = [];
@@ -625,7 +638,7 @@
                 var lidos = livro.capitulos_lidos;
                 var total = livro.quantidade_capitulos;
 
-                // O KPI usa todos os livros; os destaques do gráfico, só os do testamento escolhido
+                // O KPI 2 usa todos os livros; os destaques do gráfico, só os do testamento escolhido
                 var doTestamento = livro.testamento == testamento;
 
                 if (lidos == total) {
@@ -670,7 +683,7 @@
 
             document.getElementById("grafico_destaques").textContent = textoDestaques;
 
-            // KPI: até 2 nomes de livros concluídos e, se tiver mais, "e mais X"
+            // KPI 2: até 2 nomes de livros concluídos e, se tiver mais, "e mais X"
             var textoKpi = "Nenhum livro concluído ainda.";
 
             if (nomesConcluidos.length == 1) {

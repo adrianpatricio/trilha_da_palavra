@@ -72,16 +72,19 @@
                 </section>
 
                 <section class="progresso_numeros">
+                    <!-- KPI 1: capítulos lidos -->
                     <div>
                         <p id="kpi_capitulos" class="numero_progresso">0</p>
                         <p class="legenda_progresso">capítulos lidos</p>
                     </div>
 
+                    <!-- KPI 2: livros concluídos -->
                     <div>
                         <p id="kpi_livros" class="numero_progresso">0</p>
                         <p class="legenda_progresso">livros concluídos</p>
                     </div>
 
+                    <!-- KPI 3: sequência -->
                     <div>
                         <p id="kpi_sequencia" class="numero_progresso">0</p>
                         <p class="legenda_progresso">dias seguidos</p>
@@ -188,8 +191,13 @@
             document.getElementById("anel_progresso").style.background = `conic-gradient(var(--verde) 0 ${porcentagem}%, var(--verde_suave) ${porcentagem}% 100%)`;
             document.getElementById("kpi_capitulos_total").textContent = `${dados.capitulosLidos.toLocaleString("pt-BR")} de ${dados.totalCapitulos.toLocaleString("pt-BR")} capítulos`;
 
+            // KPI 1: capítulos lidos
             document.getElementById("kpi_capitulos").textContent = dados.capitulosLidos.toLocaleString("pt-BR");
+
+            // KPI 2: livros concluídos
             document.getElementById("kpi_livros").textContent = dados.livrosConcluidos;
+
+            // KPI 3: sequência
             document.getElementById("kpi_sequencia").textContent = dados.sequencia;
 
             mostrarProxima();
